@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice corrigé - Remember / Remind</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .instructions {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .exercise-instruction {
+            background-color: #f0f8ff;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .exercise-container {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #3498db;
+        }
+        
+        .question p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .options {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 2px solid #dfe6e9;
+            background-color: #f9f9f9;
+            flex: 1;
+        }
+        
+        .option:hover {
+            background-color: #edf2f7;
+            border-color: #b2bec3;
+        }
+        
+        .option.selected {
+            background-color: #d6eaf8;
+            border-color: #3498db;
+            font-weight: 600;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+        }
+        
+        .option.selected .option-letter {
+            background-color: #2980b9;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .reset-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        .student-info {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .info-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dce4ec;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .info-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #bdc3c7, transparent);
+            margin: 25px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+            
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Exercice corrigé : Remember / Remind</h1>
+            <p class="instructions">Choisis la bonne réponse entre "remember" et "remind"</p>
+        </header>
+        
+        <div class="exercise-instruction">
+            ✏️ Exercice corrigé : Remember / Remind (10 questions)<br>
+            👉 Choisis la bonne réponse.
+        </div>
+        
+        <div class="student-info">
+            <h3>Informations de l'élève</h3>
+            <div>
+                <label for="student-name">Nom :</label>
+                <input type="text" id="student-name" class="info-input" placeholder="Entrez votre nom">
+            </div>
+        </div>
+        
+        <div class="exercise-container">
+            <!-- Question 1 -->
+            <div class="question">
+                <p>1. I still ______ the day we met for the first time.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 1)">
+                        <span class="option-letter">A</span>
+                        <span>remind</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 1)">
+                        <span class="option-letter">B</span>
+                        <span>remember</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question">
+                <p>2. She asked her sister to ______ her about the appointment.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 2)">
+                        <span class="option-letter">A</span>
+                        <span>remind</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 2)">
+                        <span class="option-letter">B</span>
+                        <span>remember</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question">
+                <p>3. He didn't ______ to turn off the lights before leaving.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 3)">
+                        <span class="option-letter">A</span>
+                        <span>remember</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 3)">
+                        <span class="option-letter">B</span>
+                        <span>remind</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question">
+                <p>4. That smell always ______ him of his grandmother's house.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 4)">
+                        <span class="option-letter">A</span>
+                        <span>remembers</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 4)">
+                        <span class="option-letter">B</span>
+                        <span>reminds</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="question">
+                <p>5. Do you ______ locking the door this morning?</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 5)">
+                        <span class="option-letter">A</span>
+                        <span>remember</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 5)">
+                        <span class="option-letter">B</span>
+                        <span>remind</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 6 -->
+            <div class="question">
+                <p>6. The teacher will ______ the students to revise before the test.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 6)">
+                        <span class="option-letter">A</span>
+                        <span>remember</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 6)">
+                        <span class="option-letter">B</span>
+                        <span>remind</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 7 -->
+            <div class="question">
+                <p>7. I clearly ______ hearing that news on the radio.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 7)">
+                        <span class="option-letter">A</span>
+                        <span>remember</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 7)">
+                        <span class="option-letter">B</span>
+                        <span>remind</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 8 -->
+            <div class="question">
+                <p>8. Please ______ your brother to bring the keys.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 8)">
+                        <span class="option-letter">A</span>
+                        <span>remember</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 8)">
+                        <span class="option-letter">B</span>
+                        <span>remind</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 9 -->
+            <div class="question">
+                <p>9. This place ______ her of her childhood village.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 9)">
+                        <span class="option-letter">A</span>
+                        <span>remembers</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 9)">
+                        <span class="option-letter">B</span>
+                        <span>reminds</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 10 -->
+            <div class="question">
+                <p>10. He finally ______ to answer the message.</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 10)">
+                        <span class="option-letter">A</span>
+                        <span>remembered</span>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 10)">
+                        <span class="option-letter">B</span>
+                        <span>reminded</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="reset-btn" onclick="resetExercise()">
+                <i class="fas fa-redo"></i> R&eacute;initialiser
+            </button>
+            <button class="whatsapp-btn" onclick="sendViaWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Envoyer via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Stocker les réponses sélectionnées
+        const selectedAnswers = new Array(11).fill(null); // Index 1-10 pour les questions
+        
+        function selectOption(optionElement, questionNumber) {
+            // Retirer la sélection précédente pour cette question
+            const questionDiv = optionElement.parentElement.parentElement;
+            const allOptions = questionDiv.querySelectorAll('.option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Ajouter la sélection à l'option cliquée
+            optionElement.classList.add('selected');
+            
+            // Stocker la réponse (A ou B)
+            const selectedLetter = optionElement.querySelector('.option-letter').textContent;
+            selectedAnswers[questionNumber] = selectedLetter;
+        }
+        
+        function resetExercise() {
+            // Réinitialiser toutes les sélections visuelles
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Réinitialiser le tableau des réponses
+            for (let i = 1; i <= 10; i++) {
+                selectedAnswers[i] = null;
+            }
+            
+            // Réinitialiser le nom
+            document.getElementById("student-name").value = "";
+            
+            // Revenir en haut de la page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function sendViaWhatsApp() {
+            const studentName = document.getElementById("student-name").value.trim();
+            
+            if (!studentName) {
+                alert("Veuillez entrer votre nom avant d'envoyer les r\u00e9ponses.");
+                return;
+            }
+            
+            // Vérifier si toutes les questions ont été répondues
+            let allAnswered = true;
+            let unansweredQuestions = [];
+            
+            for (let i = 1; i <= 10; i++) {
+                if (selectedAnswers[i] === null) {
+                    allAnswered = false;
+                    unansweredQuestions.push(i);
+                }
+            }
+            
+            // Construire le message WhatsApp
+            let message = "*Exercice corrig\u00e9 : Remember / Remind*%0A%0A";
+            message += "*Él\u00e8ve:* " + studentName + "%0A%0A";
+            message += "*R\u00e9ponses:*%0A";
+            
+            // Ajouter chaque réponse au message
+            for (let i = 1; i <= 10; i++) {
+                const answer = selectedAnswers[i];
+                message += i + ". " + (answer ? answer : '(non r\u00e9pondu)') + "%0A";
+            }
+            
+            // Si certaines questions n'ont pas été répondues, demander confirmation
+            if (!allAnswered) {
+                const confirmSend = confirm("Les questions suivantes n'ont pas \u00e9t\u00e9 r\u00e9pondues : " + unansweredQuestions.join(', ') + ". Voulez-vous quand m\u00eame envoyer les r\u00e9ponses?");
+                if (!confirmSend) return;
+            }
+            
+            // Ouvrir WhatsApp avec le message
+            const whatsappUrl = "https://wa.me/?text=" + message;
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
